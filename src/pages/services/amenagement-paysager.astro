@@ -1,0 +1,227 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const services = [
+  {
+    title: "Plantation d'arbres et arbustes",
+    description: "Nous sélectionnons les essences adaptées à votre sol et au climat local pour garantir une croissance optimale et un rendu esthétique durable.",
+    features: ["Analyse du sol", "Conseils personnalisés", "Espèces locales privilégiées", "Garantie de reprise"]
+  },
+  {
+    title: "Création de pelouses",
+    description: "Du semis à la pelouse en plaques, nous préparons le terrain et installons votre gazon pour un résultat impeccable.",
+    features: ["Préparation du terrain", "Nivelage soigné", "Semis ou gazon en plaques", "Conseils d'entretien"]
+  },
+  {
+    title: "Massifs floraux et rocailles",
+    description: "Ajoutez couleur et volume à votre jardin avec des compositions florales adaptées aux saisons.",
+    features: ["Design personnalisé", "Fleurs vivaces et annuelles", "Paillage décoratif", "Entretien facilité"]
+  },
+  {
+    title: "Aménagements décoratifs",
+    description: "Bordures, allées, espaces détente... Nous créons des aménagements harmonieux qui subliment votre extérieur.",
+    features: ["Bordures et clôtures", "Allées et chemins", "Coins détente", "Éclairage extérieur"]
+  }
+];
+---
+
+<ServiceLayout
+  title="Aménagement Paysager à Royan | LV Jardin"
+  description="Création de jardins sur-mesure à Royan : plantations, pelouses, massifs floraux. LV Jardin, votre paysagiste professionnel. Devis gratuit."
+  heroTitle="Aménagement paysager"
+  heroSubtitle="Transformez votre extérieur en un espace de vie unique grâce à notre expertise en création de jardins."
+>
+  <section class="section">
+    <div class="container">
+      <div class="intro-content">
+        <h2>Créez le jardin de vos rêves</h2>
+        <p>
+          Que vous partiez d'un terrain nu ou souhaitiez repenser votre espace extérieur, notre équipe de paysagistes vous accompagne de la conception à la réalisation. Nous prenons en compte vos envies, votre budget et les spécificités de votre terrain pour créer un jardin qui vous ressemble.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        {services.map((service) => (
+          <article class="service-item">
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+            <ul class="features-list">
+              {service.features.map((feature) => (
+                <li>
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="process-section">
+        <h2>Notre approche</h2>
+        <div class="process-steps">
+          <div class="process-step">
+            <span class="step-number">1</span>
+            <h4>Étude personnalisée</h4>
+            <p>Visite sur place, analyse du terrain et de vos besoins</p>
+          </div>
+          <div class="process-step">
+            <span class="step-number">2</span>
+            <h4>Proposition sur-mesure</h4>
+            <p>Plan d'aménagement et devis détaillé sans engagement</p>
+          </div>
+          <div class="process-step">
+            <span class="step-number">3</span>
+            <h4>Réalisation soignée</h4>
+            <p>Travaux réalisés par nos équipes qualifiées</p>
+          </div>
+          <div class="process-step">
+            <span class="step-number">4</span>
+            <h4>Suivi et conseils</h4>
+            <p>Accompagnement pour l'entretien de votre nouveau jardin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</ServiceLayout>
+
+<style>
+  .intro-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto var(--spacing-4xl);
+  }
+
+  .intro-content h2 {
+    font-size: var(--font-size-3xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .intro-content p {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-light);
+    line-height: 1.7;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-4xl);
+  }
+
+  .service-item {
+    background: var(--color-background-alt);
+    border-radius: var(--border-radius-xl);
+    padding: var(--spacing-2xl);
+    transition: all var(--transition-base);
+  }
+
+  .service-item:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  .service-item h3 {
+    font-size: var(--font-size-xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .service-item p {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.6;
+  }
+
+  .features-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .features-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+  }
+
+  .features-list svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .process-section {
+    background: var(--color-white);
+    border-radius: var(--border-radius-xl);
+    padding: var(--spacing-3xl);
+    box-shadow: var(--shadow-md);
+  }
+
+  .process-section h2 {
+    text-align: center;
+    font-size: var(--font-size-2xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-xl);
+  }
+
+  .process-step {
+    text-align: center;
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    color: var(--color-white);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    border-radius: var(--border-radius-full);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .process-step h4 {
+    font-size: var(--font-size-base);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .process-step p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .process-steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .process-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

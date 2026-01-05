@@ -1,0 +1,297 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const services = [
+  {
+    title: "Taille de haies et arbres",
+    description: "Structurez et embellissez vos haies et massifs végétaux. Nous adaptons nos techniques selon le type de plante et la saison.",
+    features: ["Taille formative et d'entretien", "Élagage des arbres", "Évacuation des déchets", "Conseils de croissance"]
+  },
+  {
+    title: "Désherbage et débroussaillage",
+    description: "Élimination des mauvaises herbes par méthodes manuelles, thermiques ou mécaniques. Débroussaillage pour réduire les risques d'incendie.",
+    features: ["Désherbage écologique", "Débroussaillage réglementaire", "Traitement préventif", "Respect de l'environnement"]
+  },
+  {
+    title: "Entretien des massifs",
+    description: "Plantations, paillage, enrichissement du sol et désherbage régulier pour des massifs florissants toute l'année.",
+    features: ["Remplacement des plants", "Paillage et mulching", "Engrais naturels", "Fleurs de saison"]
+  },
+  {
+    title: "Traitement des végétaux",
+    description: "Détection et traitement préventif ou curatif des maladies et parasites qui menacent vos plantes.",
+    features: ["Diagnostic phytosanitaire", "Traitements bio ou chimiques", "Lutte contre les nuisibles", "Suivi préventif"]
+  }
+];
+
+const formulas = [
+  {
+    title: "Intervention ponctuelle",
+    description: "Pour un besoin spécifique ou occasionnel",
+    features: ["Devis gratuit sur place", "Intervention rapide", "Sans engagement"]
+  },
+  {
+    title: "Contrat annuel",
+    description: "Entretien régulier planifié tout au long de l'année",
+    features: ["Tarif préférentiel", "Planning personnalisé", "Suivi régulier"]
+  },
+  {
+    title: "Sur-mesure",
+    description: "Formule adaptée à vos besoins spécifiques",
+    features: ["Étude personnalisée", "Flexibilité totale", "Accompagnement dédié"]
+  }
+];
+---
+
+<ServiceLayout
+  title="Entretien Espaces Verts à Royan | LV Jardin"
+  description="Entretien professionnel de jardins à Royan : taille, tonte, désherbage, traitement. Crédit d'impôt 50%. Devis gratuit LV Jardin."
+  heroTitle="Entretien des espaces verts"
+  heroSubtitle="Un jardin impeccable toute l'année grâce à notre service d'entretien professionnel. Éligible au crédit d'impôt 50%."
+>
+  <section class="section">
+    <div class="container">
+      <div class="intro-content">
+        <div class="tax-credit-banner">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+          <span>Bénéficiez du crédit d'impôt de 50% sur nos prestations d'entretien</span>
+        </div>
+        <h2>Un jardin entretenu, c'est un jardin qui dure</h2>
+        <p>
+          Particuliers, entreprises ou collectivités : nous assurons l'entretien complet de vos espaces verts. Nos équipes qualifiées interviennent régulièrement ou ponctuellement selon vos besoins, avec des méthodes respectueuses de l'environnement.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        {services.map((service) => (
+          <article class="service-item">
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+            <ul class="features-list">
+              {service.features.map((feature) => (
+                <li>
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                  </svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="formulas-section">
+        <h2>Nos formules d'entretien</h2>
+        <div class="formulas-grid">
+          {formulas.map((formula) => (
+            <article class="formula-card">
+              <h3>{formula.title}</h3>
+              <p>{formula.description}</p>
+              <ul>
+                {formula.features.map((feature) => (
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</ServiceLayout>
+
+<style>
+  .intro-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto var(--spacing-4xl);
+  }
+
+  .tax-credit-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-dark));
+    color: var(--color-white);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--border-radius-full);
+    font-weight: 600;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .tax-credit-banner svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .intro-content h2 {
+    font-size: var(--font-size-3xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .intro-content p {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-light);
+    line-height: 1.7;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-4xl);
+  }
+
+  .service-item {
+    background: var(--color-background-alt);
+    border-radius: var(--border-radius-xl);
+    padding: var(--spacing-2xl);
+    transition: all var(--transition-base);
+  }
+
+  .service-item:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  .service-item h3 {
+    font-size: var(--font-size-xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .service-item p {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.6;
+  }
+
+  .features-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .features-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+  }
+
+  .features-list svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .formulas-section {
+    background: var(--color-white);
+    border-radius: var(--border-radius-xl);
+    padding: var(--spacing-3xl);
+    box-shadow: var(--shadow-md);
+  }
+
+  .formulas-section h2 {
+    text-align: center;
+    font-size: var(--font-size-2xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .formulas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xl);
+  }
+
+  .formula-card {
+    text-align: center;
+    padding: var(--spacing-xl);
+    background: var(--color-background-alt);
+    border-radius: var(--border-radius-lg);
+    transition: all var(--transition-base);
+  }
+
+  .formula-card:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .formula-card:hover h3 {
+    color: var(--color-white);
+  }
+
+  .formula-card:hover p {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .formula-card:hover li {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .formula-card:hover svg {
+    color: var(--color-secondary);
+  }
+
+  .formula-card h3 {
+    font-size: var(--font-size-lg);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-sm);
+    transition: color var(--transition-base);
+  }
+
+  .formula-card p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+    transition: color var(--transition-base);
+  }
+
+  .formula-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .formula-card li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    transition: color var(--transition-base);
+  }
+
+  .formula-card svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-primary);
+    transition: color var(--transition-base);
+  }
+
+  @media (max-width: 1024px) {
+    .services-grid,
+    .formulas-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .tax-credit-banner {
+      font-size: var(--font-size-sm);
+      padding: var(--spacing-sm) var(--spacing-md);
+    }
+  }
+</style>

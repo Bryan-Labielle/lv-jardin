@@ -1,0 +1,272 @@
+---
+const benefits = [
+  {
+    icon: "price",
+    title: "Tarifs compétitifs",
+    description: "Des prix justes et transparents, sans surprise. Éligible au crédit d'impôt de 50%."
+  },
+  {
+    icon: "quality",
+    title: "Travail de qualité",
+    description: "Un savoir-faire professionnel avec des méthodes respectueuses de l'environnement."
+  },
+  {
+    icon: "local",
+    title: "Expertise locale",
+    description: "Une connaissance approfondie du climat et des sols de la région de Royan."
+  },
+  {
+    icon: "satisfaction",
+    title: "Satisfaction client",
+    description: "95% de nos clients nous recommandent. Votre satisfaction est notre priorité."
+  }
+];
+---
+
+<section id="about" class="section section-alt">
+  <div class="container">
+    <div class="why-us-grid">
+      <div class="why-us-content">
+        <span class="section-tag">Pourquoi nous choisir</span>
+        <h2>Un partenaire de confiance pour vos espaces verts</h2>
+        <p class="why-us-intro">
+          Depuis notre création, nous mettons notre passion et notre expertise au service de vos extérieurs.
+          Notre engagement : un travail soigné, des conseils personnalisés et une relation de confiance durable.
+        </p>
+        <div class="benefits-grid">
+          {benefits.map((benefit) => (
+            <div class="benefit-item">
+              <div class="benefit-icon">
+                {benefit.icon === 'price' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                )}
+                {benefit.icon === 'quality' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                )}
+                {benefit.icon === 'local' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                )}
+                {benefit.icon === 'satisfaction' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                  </svg>
+                )}
+              </div>
+              <div class="benefit-content">
+                <h4>{benefit.title}</h4>
+                <p>{benefit.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="why-us-visual">
+        <div class="visual-card">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-number">50%</span>
+              <span class="stat-label">Crédit d'impôt</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">48h</span>
+              <span class="stat-label">Réponse garantie</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">95%</span>
+              <span class="stat-label">Clients satisfaits</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Devis gratuits</span>
+            </div>
+          </div>
+          <div class="visual-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+            </svg>
+            <span>Professionnel certifié</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-tag {
+    display: inline-block;
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .why-us-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--spacing-4xl);
+    align-items: center;
+  }
+
+  .why-us-content h2 {
+    font-size: var(--font-size-3xl);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .why-us-intro {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-2xl);
+    line-height: 1.7;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl);
+  }
+
+  .benefit-item {
+    display: flex;
+    gap: var(--spacing-md);
+  }
+
+  .benefit-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--color-white);
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .benefit-icon svg {
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary);
+  }
+
+  .benefit-content h4 {
+    font-size: var(--font-size-base);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .benefit-content p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .why-us-visual {
+    position: relative;
+  }
+
+  .visual-card {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    border-radius: var(--border-radius-xl);
+    padding: var(--spacing-2xl);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .visual-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius-md);
+    backdrop-filter: blur(4px);
+  }
+
+  .stat-number {
+    display: block;
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    color: var(--color-white);
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .stat-label {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .visual-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    background: var(--color-secondary);
+    color: var(--color-white);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--border-radius-md);
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+  }
+
+  .visual-badge svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  @media (max-width: 1024px) {
+    .why-us-grid {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-3xl);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .benefits-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stat-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-md);
+    }
+
+    .stat-number {
+      font-size: var(--font-size-2xl);
+    }
+  }
+</style>
